@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dachoco | Pureza y Sabor</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="diseño.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top navbar-light bg-glass-white">
+    <div class="container">
+        <a class="navbar-brand brand-font" href="#">DACHOCO</a>
+        
+        <div class="d-flex order-lg-3">
+            <button class="btn btn-outline-dark position-relative me-2 border-0" onclick="toggleCarrito()">
+                <i class="bi bi-bag fs-4"></i>
+                <span id="contador" class="badge rounded-pill bg-dark text-white position-absolute top-0 start-100 translate-middle">0</span>
+            </button>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="menu">
+            <ul class="navbar-nav mx-auto text-center">
+                <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="#secreto">Nuestro Secreto</a></li>
+                <li class="nav-item"><a class="nav-link" href="#productos">Menú</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="panelCarrito" class="cart-overlay">
+        <div class="cart-header">
+            <h4 class="m-0 brand-font">Tu Selección</h4>
+            <button class="btn-close" onclick="toggleCarrito()"></button>
+        </div>
+        <div id="carritoLista" class="cart-body"></div>
+        <div class="cart-footer">
+            <div class="d-flex justify-content-between mb-3">
+                <span class="text-muted">Total:</span>
+                <span id="total" class="fw-bold fs-5">$0</span>
+            </div>
+            <button onclick="comprar()" class="btn btn-dark w-100 py-3 rounded-pill mb-2">Confirmar Pedido</button>
+            <button onclick="vaciar()" class="btn btn-link btn-sm w-100 text-muted text-decoration-none">Vaciar bolsa</button>
+        </div>
+    </div>
+</nav>
+
+<section id="inicio">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="hero-slide" style="background-image: url('https://recetinas.com/wp-content/uploads/2018/03/chocoflan.jpg');">
+                    <div class="hero-overlay">
+                        <div class="text-center" data-aos="zoom-in">
+                            <h1 class="display-2 brand-font text-white">Sabor que Inspira</h1>
+                            <p class="lead text-white-50">La elegancia de lo artesanal en cada bocado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="hero-slide" style="background-image: url('https://i.ytimg.com/vi/kSzCipv4ijg/hq720.jpg');">
+                    <div class="hero-overlay">
+                        <div class="text-center">
+                            <h1 class="display-2 brand-font text-white">Ingredientes Reales</h1>
+                            <p class="lead text-white-50">Sin conservadores, solo sabor puro.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="hero-slide" style="background-image: url('https://www.recipescrock.com/wp-content/uploads/2025/07/Chocoflan-Cake.jpg');">
+                    <div class="hero-overlay">
+                        <div class="text-center">
+                            <h1 class="display-2 brand-font text-white">Momentos Dulces</h1>
+                            <p class="lead text-white-50">Hecho con amor desde nuestra cocina.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</section>
+
+<section id="secreto" class="py-5">
+    <div class="container">
+        <div class="row align-items-center py-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <h6 class="text-uppercase text-muted fw-bold">Tradición Artesanal</h6>
+                <h2 class="brand-font display-4 mb-4">¿Qué hace a Dachoco especial?</h2>
+                <p class="text-muted">Nuestra receta ha pasado por generaciones, perfeccionando el equilibrio entre la intensidad del chocolate y la suavidad del flan tradicional. Utilizamos huevos de granja, leche de alta calidad y cacao seleccionado.</p>
+                <div class="row mt-4">
+                    <div class="col-6 mb-3">
+                        <i class="bi bi-patch-check text-dark fs-3"></i>
+                        <h6 class="mt-2 fw-bold">100% Natural</h6>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <i class="bi bi-clock-history text-dark fs-3"></i>
+                        <h6 class="mt-2 fw-bold">Horneado Diario</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-4 mt-lg-0" data-aos="fade-left">
+                <img src="https://www.naibann.com/wp-content/uploads/2019/11/chocolate-custard-cake-by-auntmariah-1.jpg" class="img-fluid rounded-5 shadow-lg" alt="Calidad">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="productos" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="brand-font display-5" data-aos="fade-up">Nuestra Selección</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="product-card-white shadow-sm h-100">
+                    <img src="https://recetinas.com/wp-content/uploads/2018/03/chocoflan.jpg" alt="Individual">
+                    <div class="p-4 text-center">
+                        <h5 class="fw-bold">Rebanada</h5>
+                        <p class="text-muted">$56.00</p>
+                        <button onclick="agregar('Chocoflan Individual', 56)" class="btn btn-outline-dark btn-sm rounded-pill px-4">Agregar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="product-card-white shadow-sm h-100">
+                    <img src="https://www.recipescrock.com/wp-content/uploads/2025/07/Chocoflan-Cake.jpg" alt="Familiar">
+                    <div class="p-4 text-center">
+                        <h5 class="fw-bold">Entero</h5>
+                        <p class="text-muted">$250.00</p>
+                        <button onclick="agregar('Chocoflan Familiar', 250)" class="btn btn-outline-dark btn-sm rounded-pill px-4">Agregar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="product-card-white shadow-sm h-100">
+                    <img src="https://i.pinimg.com/736x/af/91/9f/af919f86e33ef0adc0e8d1d670b77cb9.jpg" alt="Mini">
+                    <div class="p-4 text-center">
+                        <h5 class="fw-bold">Mini Bites</h5>
+                        <p class="text-muted">$35.00</p>
+                        <button onclick="agregar('Mini Bites', 35)" class="btn btn-outline-dark btn-sm rounded-pill px-4">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contacto" class="py-5 bg-white">
+    <div class="container text-center">
+        <h2 class="brand-font mb-5">Haz tu Pedido</h2>
+        <div class="row g-3 justify-content-center">
+            <div class="col-md-3">
+                <a href="https://wa.me/5216645601647" target="_blank" class="btn btn-light w-100 py-3 shadow-sm rounded-4 text-decoration-none border">
+                    <i class="bi bi-whatsapp me-2 text-success"></i> WhatsApp
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="https://instagram.com/dachoco.mx" target="_blank" class="btn btn-light w-100 py-3 shadow-sm rounded-4 text-decoration-none border">
+                    <i class="bi bi-instagram me-2 text-danger"></i> Instagram
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="py-5 text-center text-muted small bg-light">
+    <p class="mb-0">© 2026 Dachoco | Pureza y Sabor | Hecho con ❤️</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="carrito.js"></script>
+<script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>
